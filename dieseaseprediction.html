@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Disease Prediction System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+}
+
+/* SLIDES */
+.slide {
+    display: none;
+    height: 100vh;
+    padding: 40px;
+    color: white;
+}
+.active {
+    display: block;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 35px;
+    border-radius: 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* TEXT SIZES */
+h1 {
+    font-size: 42px;
+    text-align: center;
+}
+h2 {
+    font-size: 34px;
+    text-align: center;
+}
+p {
+    font-size: 22px;
+    text-align: center;
+}
+.question {
+    font-size: 24px;
+    margin: 18px 0;
+}
+
+/* BUTTON */
+button {
+    font-size: 22px;
+    padding: 14px 35px;
+    border-radius: 10px;
+    border: none;
+    background: #ff9800;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background: #e68900;
+}
+
+/* SOLUTION BOX */
+.solution {
+    font-size: 22px;
+    background: rgba(0,0,0,0.25);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="slide1">
+    <div class="card">
+        <h1>🩺 Disease Prediction System</h1>
+        <p>Answer Yes / No questions to get health prediction</p>
+        <center><button onclick="next(1)">Start</button></center>
+    </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="slide2">
+    <div class="card">
+        <h2>📝 Select Your Symptoms</h2>
+
+        <div class="question">Do you have fever?
+            <input type="radio" name="fever" value="yes"> Yes
+            <input type="radio" name="fever" value="no"> No
+        </div>
+
+        <div class="question">Do you have cough?
+            <input type="radio" name="cough" value="yes"> Yes
+            <input type="radio" name="cough" value="no"> No
+        </div>
+
+        <div class="question">Do you have sore throat?
+            <input type="radio" name="throat" value="yes"> Yes
+            <input type="radio" name="throat" value="no"> No
+        </div>
+
+        <div class="question">Do you have headache?
+            <input type="radio" name="headache" value="yes"> Yes
+            <input type="radio" name="headache" value="no"> No
+        </div>
+
+        <div class="question">Do you feel body pain?
+            <input type="radio" name="bodypain" value="yes"> Yes
+            <input type="radio" name="bodypain" value="no"> No
+        </div>
+
+        <div class="question">Do you feel extreme tiredness?
+            <input type="radio" name="fatigue" value="yes"> Yes
+            <input type="radio" name="fatigue" value="no"> No
+        </div>
+
+        <div class="question">Do you have stomach pain?
+            <input type="radio" name="stomach" value="yes"> Yes
+            <input type="radio" name="stomach" value="no"> No
+        </div>
+
+        <div class="question">Do you have vomiting or nausea?
+            <input type="radio" name="vomit" value="yes"> Yes
+            <input type="radio" name="vomit" value="no"> No
+        </div>
+
+        <div class="question">Do you feel dizziness?
+            <input type="radio" name="dizzy" value="yes"> Yes
+            <input type="radio" name="dizzy" value="no"> No
+        </div>
+
+        <center><button onclick="predict()">Predict</button></center>
+    </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="slide3">
+    <div class="card">
+        <h2>🔍 Prediction Result</h2>
+        <div id="result" style="font-size:26px;text-align:center;"></div>
+        <center><button onclick="next(3)">View Solution</button></center>
+    </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="slide4">
+    <div class="card">
+        <h2>💡 Recommended Solution</h2>
+        <div id="solution" class="solution"></div>
+        <center><button onclick="location.reload()">Restart</button></center>
+    </div>
+</div>
+
+<script>
+function next(n){
+    document.getElementById("slide"+n).classList.remove("active");
+    document.getElementById("slide"+(n+1)).classList.add("active");
+}
+
+function get(name){
+    let r = document.querySelector('input[name="'+name+'"]:checked');
+    return r ? r.value : null;
+}
+
+function predict(){
+    let data = ["fever","cough","throat","headache","bodypain","fatigue","stomach","vomit","dizzy"]
+        .map(get);
+
+    if(data.includes(null)){
+        alert("Please answer all questions");
+        return;
+    }
+
+    let disease = "No serious disease detected";
+    let sol = "Maintain healthy diet, hydration and rest.";
+
+    if(get("fever")=="yes" && get("cough")=="yes" && get("bodypain")=="yes"){
+        disease = "Flu / Viral Infection";
+        sol = "✔ Rest\n✔ Warm fluids\n✔ Paracetamol\n✔ Doctor if fever > 3 days";
+    }
+    else if(get("fever")=="yes" && get("headache")=="yes" && get("fatigue")=="yes"){
+        disease = "Viral Fever";
+        sol = "✔ Plenty of fluids\n✔ Light food\n✔ Complete rest";
+    }
+    else if(get("stomach")=="yes" && get("vomit")=="yes"){
+        disease = "Food Poisoning / Gastritis";
+        sol = "✔ ORS\n✔ Avoid oily food\n✔ Medical care if severe";
+    }
+    else if(get("headache")=="yes" && get("dizzy")=="yes"){
+        disease = "Migraine / Low BP / Stress";
+        sol = "✔ Proper sleep\n✔ Reduce screen time\n✔ Stress control";
+    }
+    else if(get("cough")=="yes" && get("throat")=="yes"){
+        disease = "Common Cold";
+        sol = "✔ Steam inhalation\n✔ Warm water\n✔ Rest";
+    }
+
+    document.getElementById("result").innerHTML =
+        "<b>Possible Condition:</b><br>"+disease;
+
+    document.getElementById("solution").innerText = sol;
+
+    next(2);
+}
+</script>
+
+</body>
+</html>
