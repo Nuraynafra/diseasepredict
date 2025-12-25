@@ -1,0 +1,2 @@
+# diseasepredict
+disease prediction file
